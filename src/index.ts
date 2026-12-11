@@ -215,7 +215,7 @@ server.registerTool(
   {
     title: "Map Pinterest Brand Presence",
     description:
-      "Resolve a company domain to its Pinterest business account and return EXACT follower, following, pin and board counts, plus the claimed website, verified merchant status and last pin date, as one flat Clay ready row. Pinterest serves real integers, so these counts can be summed across a list. Board count is a better activity signal than followers for a consumer brand, because boards are curation effort. Pinterest handles are rarely the domain stem, so a guessed account that fails the identity check is reported as identity_mismatch with no counts rather than returning a stranger's numbers. Read only; requires an APIFY_TOKEN and consumes Apify credits per call.",
+      "Resolve a company domain to its Pinterest business account and return EXACT follower, following, pin and board counts, plus the claimed website, verified merchant status, last pin date, days since the last pin and an active or dormant verdict on a window you set, as one flat Clay ready row. Pinterest serves real integers, so these counts can be summed across a list. Board count is a better activity signal than followers for a consumer brand, because boards are curation effort. Pinterest handles are rarely the domain stem, so a guessed account that fails the identity check is reported as identity_mismatch with no counts rather than returning a stranger's numbers. Read only; requires an APIFY_TOKEN and consumes Apify credits per call.",
     annotations: {
       title: "Map Pinterest Brand Presence",
       readOnlyHint: false,
@@ -236,13 +236,16 @@ server.registerTool(
       includeFollowerCounts: z.boolean()
         .optional()
         .describe("Default true: the profile page is fetched and the follower counts are extracted. Set false to resolve the profile URL only, which is cheaper and needs no proxy."),
+      activeWithinDays: z.number().int().min(1).max(3650)
+        .optional()
+        .describe("Optional. An account whose last pin is this many days old or newer is marked active in pinterest_activity_status, older is dormant. Default 90. No effect when includeFollowerCounts is false."),
       skipCache: z.boolean()
         .optional()
-        .describe("Default false: a successful lookup is cached for seven days and reused. Set true to force a fresh fetch."),
+        .describe("Accepted for compatibility. The actor keeps no cache, so every call fetches fresh whatever this is set to."),
       max_charge_usd: MAX_CHARGE_USD,
     },
   },
-  async ({ company_domain, company_name, handle, includeFollowerCounts, skipCache, max_charge_usd }) => {
+  async ({ company_domain, company_name, handle, includeFollowerCounts, activeWithinDays, skipCache, max_charge_usd }) => {
     return runActor(
       "d1HvjZfKhgvWsoEwn",
       "Pinterest Brand Presence Mapper",
@@ -251,6 +254,7 @@ server.registerTool(
         company_name,
         handle,
         includeFollowerCounts: boolToString(includeFollowerCounts),
+        activeWithinDays,
         skipCache: boolToString(skipCache),
       }),
      max_charge_usd,);

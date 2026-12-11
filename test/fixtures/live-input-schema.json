@@ -1,5 +1,5 @@
 {
-  "title": "Pinterest Brand Presence Mapper - Followers for Clay Input",
+  "title": "Pinterest Brand Presence Mapper Input",
   "description": "Give a company domain and get the Pinterest business account with exact follower, pin and board counts. Counts are exact, not rounded. Free Apify plan users get 900 results per calendar month, reset monthly. Upgrade to any paid Apify plan for unlimited use: https://apify.com/pricing?fpr=mamba",
   "type": "object",
   "schemaVersion": 1,
@@ -10,6 +10,13 @@
       "description": "Bare company domain, for example shopify.com. Supply this or a handle. With a domain the actor runs full discovery; with a handle it skips straight to the fetch.",
       "editor": "textfield",
       "prefill": "shopify.com"
+    },
+    "company_domains": {
+      "title": "Company Domains (batch)",
+      "type": "array",
+      "description": "Optional. A list of bare company domains, one per line, for example stripe.com. Each domain becomes its own row, so a list of 500 is one run and one start charge instead of 500. Per company fields above (name, handle, ids) apply only to the single Company Domain row, never to the list.",
+      "editor": "stringList",
+      "default": []
     },
     "company_name": {
       "title": "Company Name",
@@ -40,10 +47,18 @@
       ],
       "default": "true"
     },
+    "activeWithinDays": {
+      "title": "Active Within Days",
+      "type": "integer",
+      "description": "Optional. An account whose last pin is this many days old or newer is marked active in pinterest_activity_status, older is dormant. Default 90. Needs the follower counts fetch, so it has no effect when Include Follower Counts is false.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 3650
+    },
     "skipCache": {
       "title": "Skip Cache",
       "type": "string",
-      "description": "When \"false\" (default) a successful lookup is cached for seven days and reused. Set \"true\" to force a fresh fetch. Sent as a string for Clay compatibility.",
+      "description": "Accepted for compatibility with older Clay tables. This Actor keeps no cache, so every run fetches fresh whatever this is set to. Sent as a string for Clay compatibility.",
       "editor": "select",
       "enum": [
         "false",
@@ -55,18 +70,18 @@
       ],
       "default": "false"
     },
-    "source_tag": {
-      "title": "Source Tag",
-      "type": "string",
-      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
-      "editor": "textfield"
-    },
     "max_charge_usd": {
       "title": "Maximum charge for this run (USD)",
       "type": "number",
       "description": "Optional. The run stops before its event charges pass this amount, for example 2.50. Every row already charged is kept. Leave empty for no cap beyond the maximum cost per run you set in Apify, which is also honored.",
       "editor": "number",
       "minimum": 0
+    },
+    "source_tag": {
+      "title": "Source Tag",
+      "type": "string",
+      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
+      "editor": "hidden"
     }
   }
 }

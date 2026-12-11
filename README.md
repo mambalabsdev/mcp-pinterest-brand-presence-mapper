@@ -52,7 +52,8 @@ Tool: `map_pinterest_brand_presence`
 | `company_name` | string | Optional. Improves search accuracy and is what the identity gate checks a discovered profile against, so supplying it reduces wrong matches. |
 | `handle` | string | Optional. The Pinterest username from pinterest.com/<handle>. Supplying it skips discovery and, more importantly, skips the identity risk: Pinterest handles are rarely the domain stem. |
 | `includeFollowerCounts` | boolean | Default true: the profile page is fetched and the follower counts are extracted. Set false to resolve the profile URL only, which is cheaper and needs no proxy. |
-| `skipCache` | boolean | Default false: a successful lookup is cached for seven days and reused. Set true to force a fresh fetch. |
+| `activeWithinDays` | integer | Optional. An account whose last pin is this many days old or newer is marked active in `pinterest_activity_status`, older is dormant. Default 90. No effect when `includeFollowerCounts` is false. |
+| `skipCache` | boolean | Accepted for compatibility. The actor keeps no cache, so every call fetches fresh whatever this is set to. |
 | `max_charge_usd` | number | Optional spending cap for this call, in USD. The actor stops before any charge that would take the run past this amount and keeps every row already charged. |
 
 ## Reading the output
