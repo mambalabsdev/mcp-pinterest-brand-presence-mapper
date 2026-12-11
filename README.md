@@ -6,6 +6,8 @@
 
 MCP server for the Mamba Labs **Pinterest Brand Presence Mapper** actor on Apify.
 
+![Pinterest Brand Presence Mapper output sample](docs/screenshots/pinterest-brand-presence-mapper.png)
+
 Resolve a company domain to its Pinterest business account with exact follower, pin and board counts.
 
 ## What it does
